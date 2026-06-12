@@ -1,0 +1,123 @@
+# ── Agent Two model registry (3060 / CUDA box) ──────────────────────────────
+# Same schema as Agent One. The ONLY difference between the two systems lives
+# here: Agent Two's 3060 is the always-on assistant brain and can't host heavy
+# local video, so WAN moves to RunPod (cloud) and the local card is reserved for
+# stills/keyframes and light LTX drafts. Online tier is unchanged.
+#
+# tier: local | cloud | online ;  mode: api | handoff ;  media: video | image
+
+backends:
+  # ── CLOUD: heavy video → RunPod GPU (register your RunPod WAN renderer
+  #          under the name 'runpod_wan' via dispatch.register_renderer) ──────
+  - name: runpod_wan
+    enabled: true
+    tier: cloud
+    mode: api
+    media: video
+    strengths: [photoreal, stylized, action, broll, hero]
+    max_clip_seconds: 5
+    frame_control: true
+    cost_per_second: 0.2      # RunPod GPU time (relative units)
+    priority: 48
+
+  # ── LOCAL (3060/CUDA): light only, runs when the assistant model is unloaded ─
+  - name: ltx_video
+    enabled: true
+    tier: local
+    mode: api
+    media: video
+    strengths: [fast, draft, broll]
+    max_clip_seconds: 5
+    frame_control: false
+    cost_per_second: 0.0
+    priority: 40
+
+  - name: comfyui_image
+    enabled: true
+    tier: local
+    mode: api
+    media: image
+    strengths: [image, keyframe, still, reference]
+    max_clip_seconds: 0
+    frame_control: false
+    cost_per_second: 0.0
+    priority: 60
+
+  # ── ONLINE (unchanged from Agent One) ──────────────────────────────────────
+  - name: higgsfield
+    enabled: true
+    tier: online
+    mode: handoff
+    media: video
+    strengths: [cinematic_camera, camera_move, hero]
+    max_clip_seconds: 8
+    frame_control: false
+    cost_per_second: 0.5
+    priority: 30
+
+  - name: martini
+    enabled: true
+    tier: online
+    mode: handoff
+    media: video
+    strengths: [hero, photoreal, cinematic_camera, dialogue, multi_model]
+    max_clip_seconds: 10
+    frame_control: true
+    cost_per_second: 1.0
+    priority: 35
+
+  # ── ALSO IN YOUR STACK — flip enabled:true to use ──────────────────────────
+  - name: kling
+    enabled: false
+    tier: online
+    mode: api
+    media: video
+    strengths: [photoreal, action, hero, cinematic_camera]
+    max_clip_seconds: 10
+    frame_control: true
+    cost_per_second: 0.6
+    priority: 45
+
+  - name: heygen
+    enabled: false
+    tier: online
+    mode: api
+    media: video
+    strengths: [lipsync, talking_head]
+    max_clip_seconds: 30
+    frame_control: false
+    cost_per_second: 0.4
+    priority: 46
+
+  - name: omnihuman
+    enabled: false
+    tier: online
+    mode: api
+    media: video
+    strengths: [lipsync, talking_head, photoreal]
+    max_clip_seconds: 15
+    frame_control: false
+    cost_per_second: 0.5
+    priority: 44
+
+  - name: seedance
+    enabled: true
+    tier: online
+    mode: handoff
+    media: video
+    strengths: [photoreal, cinematic_camera, hero, action, dialogue, multi_shot]
+    max_clip_seconds: 10
+    frame_control: true
+    cost_per_second: 0.7
+    priority: 38
+
+  - name: nano_banana
+    enabled: true
+    tier: online
+    mode: handoff
+    media: image
+    strengths: [image, keyframe, still, reference, character_ref, grid]
+    max_clip_seconds: 0
+    frame_control: false
+    cost_per_second: 0.1
+    priority: 55

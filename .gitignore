@@ -1,0 +1,24 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# agentfilm runtime state (brain / shots / rules / render config)
+agentone_brain/
+agent_two_brain/
+*.brain.json
+*.shots.json
+*.rules.json
+*.swaps.json
+_active.json
+_render.json
+
+# installed copies / backups
+model_registry.yaml.bak
+agent_env.sh
+
+# os
+.DS_Store

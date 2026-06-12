@@ -1,0 +1,129 @@
+# ── Agent One model registry ────────────────────────────────────────────────
+# The router scores each ENABLED backend against a shot and picks the best one.
+# Edit freely — flip `enabled`, retune `strengths`, set real `cost_per_second`.
+#
+# tier:   local | cloud | online
+# mode:   api      → the pipeline renders it automatically
+#         handoff  → the router picks it, but you render it in that tool and
+#                    drop the file back (use until an API is confirmed)
+# media:  video | image
+# strengths: free tags the router matches a shot's needs against. Common tags:
+#   photoreal stylized animated action fast draft broll hero
+#   cinematic_camera camera_move lipsync talking_head dialogue
+#   image keyframe still reference
+# cost_per_second: relative units (local = 0). Used for budget + cheap-first.
+# priority: tiebreaker when scores are equal (higher wins).
+
+backends:
+  # ── LOCAL (free, default) ──────────────────────────────────────────────
+  - name: comfyui_wan
+    enabled: true
+    tier: local
+    mode: api
+    media: video
+    strengths: [photoreal, stylized, action, broll, hero]
+    max_clip_seconds: 5
+    frame_control: true
+    cost_per_second: 0.0
+    priority: 50
+
+  - name: ltx_video
+    enabled: true
+    tier: local
+    mode: api
+    media: video
+    strengths: [fast, draft, broll, action]
+    max_clip_seconds: 5
+    frame_control: false
+    cost_per_second: 0.0
+    priority: 40
+
+  - name: comfyui_image
+    enabled: true
+    tier: local
+    mode: api
+    media: image
+    strengths: [image, keyframe, still, reference]
+    max_clip_seconds: 0
+    frame_control: false
+    cost_per_second: 0.0
+    priority: 60
+
+  # ── ONLINE (opt-in escalation) ─────────────────────────────────────────
+  - name: higgsfield
+    enabled: true
+    tier: online
+    mode: handoff            # flip to api once a usable endpoint is confirmed
+    media: video
+    strengths: [cinematic_camera, camera_move, hero]
+    max_clip_seconds: 8
+    frame_control: false
+    cost_per_second: 0.5
+    priority: 30
+
+  - name: martini
+    enabled: true
+    tier: online
+    mode: handoff            # browser-first; fronts Veo/Kling Pro/Sora/Seedance
+    media: video
+    strengths: [hero, photoreal, cinematic_camera, dialogue, multi_model]
+    max_clip_seconds: 10
+    frame_control: true
+    cost_per_second: 1.0
+    priority: 35
+
+  # ── ALSO IN YOUR STACK — flip enabled:true to let the router use them ───
+  - name: kling
+    enabled: false
+    tier: online
+    mode: api
+    media: video
+    strengths: [photoreal, action, hero, cinematic_camera]
+    max_clip_seconds: 10
+    frame_control: true
+    cost_per_second: 0.6
+    priority: 45
+
+  - name: heygen
+    enabled: false
+    tier: online
+    mode: api
+    media: video
+    strengths: [lipsync, talking_head]
+    max_clip_seconds: 30
+    frame_control: false
+    cost_per_second: 0.4
+    priority: 46
+
+  - name: omnihuman
+    enabled: false
+    tier: online
+    mode: api
+    media: video
+    strengths: [lipsync, talking_head, photoreal]
+    max_clip_seconds: 15
+    frame_control: false
+    cost_per_second: 0.5
+    priority: 44
+
+  - name: seedance
+    enabled: true
+    tier: online
+    mode: handoff
+    media: video
+    strengths: [photoreal, cinematic_camera, hero, action, dialogue, multi_shot]
+    max_clip_seconds: 10
+    frame_control: true
+    cost_per_second: 0.7
+    priority: 38
+
+  - name: nano_banana
+    enabled: true
+    tier: online
+    mode: handoff
+    media: image
+    strengths: [image, keyframe, still, reference, character_ref, grid]
+    max_clip_seconds: 0
+    frame_control: false
+    cost_per_second: 0.1
+    priority: 55

@@ -1,0 +1,23 @@
+{
+  "_comment": "Hermes MCP server registration. Register BOTH systems so Hermes can command either, or both in parallel. The only per-system differences are the path and the AGENT_ONE_BRAIN_DIR env (a directory key, shared by both packages' code). Fill in absolute paths and your python.",
+
+  "mcpServers": {
+
+    "agent_one": {
+      "command": "python",
+      "args": ["/home/greg/agent_one/mcp_server.py"],
+      "env": {
+        "AGENT_ONE_BRAIN_DIR": "/home/greg/agent_one_brain"
+      }
+    },
+
+    "agent_two": {
+      "command": "python",
+      "args": ["/home/greg/agent_two/mcp_server.py"],
+      "env": {
+        "AGENT_ONE_BRAIN_DIR": "/home/greg/agent_two_brain"
+      }
+    }
+
+  }
+}
