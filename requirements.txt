@@ -1,0 +1,10 @@
+# AI Filmmaker — Python dependencies (Python 3.10+)
+# Install:  pip install -r requirements.txt
+
+# MCP server SDK — Hermes commands the agent through this.
+# Required to run mcp_server.py and expose the phase tools.
+mcp>=1.0.0
+
+# YAML model-registry loading (router.py). Without it the router still runs
+# on its embedded default registry, but YAML registries won't load.
+PyYAML>=6.0
